@@ -1,285 +1,371 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>QuizCraft - Online Quiz Platform</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizCraft — learn, play and challenge yourself with interactive quizzes.">
+  <title>QuizCraft — Play. Learn. Level Up.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <h1>QuizCraft</h1>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#quiz">Take Quiz</a>
-        </nav>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="QuizCraft home">
+        <span class="brand-mark">Q</span><span>Quiz<span class="brand-accent">Craft</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#explore">Explore</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+      <div class="top-actions">
+        <div class="streak-pill"><span>🔥</span><span id="streakCount">0 day streak</span></div>
+        <button class="avatar" id="profileButton" aria-label="Profile">G</button>
+      </div>
     </header>
 
     <main>
+      <section class="hero" id="explore">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR KNOWLEDGE PLAYGROUND</div>
+          <h1>Curious minds<br> <span>play here.</span></h1>
+          <p class="hero-description">Pick a topic, beat the clock, collect points and discover how much you know. Learning has never felt this fun.</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#categories">Explore quizzes <span>→</span></a>
+            <button class="button button-ghost" id="dailyChallengeButton">⚡ Daily challenge</button>
+          </div>
+          <div class="hero-proof"><div class="mini-avatars"><i>🧑🏻‍💻</i><i>👩🏽‍🎓</i><i>🧑🏾‍🔬</i></div><span><strong>Learn something new</strong> every time you play</span></div>
+        </div>
+        <div class="hero-art" aria-label="Quiz illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="float-card float-card-top"><span>⚡</span><div><strong>Quick thinking</strong><small>One question at a time</small></div></div>
+          <div class="quiz-illustration">
+            <div class="illustration-spark spark-one">✦</div><div class="illustration-spark spark-two">✧</div>
+            <div class="big-bubble">?</div>
+            <div class="illustration-card"><div class="illustration-card-top"><span></span><span></span><span></span></div><div class="fake-line line-wide"></div><div class="fake-line"></div><div class="fake-option"><b>✓</b><span></span></div><div class="fake-option"><b></b><span></span></div><div class="fake-option"><b></b><span></span></div></div>
+            <div class="float-card float-card-bottom"><span>🏆</span><div><strong>Level up!</strong><small>Celebrate every win</small></div></div>
+          </div>
+        </div>
+      </section>
 
-        <!-- HOME SECTION -->
-        <section id="home">
+      <section class="stats-row" aria-label="Your activity">
+        <div class="stat-card"><span class="stat-icon purple">🎯</span><div><strong id="quizzesPlayed">0</strong><small>Quizzes played</small></div></div>
+        <div class="stat-card"><span class="stat-icon orange">⭐</span><div><strong id="totalPoints">0</strong><small>Total points</small></div></div>
+        <div class="stat-card"><span class="stat-icon green">🧠</span><div><strong id="bestScore">—</strong><small>Best score</small></div></div>
+        <div class="stat-card"><span class="stat-icon blue">📚</span><div><strong>6</strong><small>Quiz categories</small></div></div>
+      </section>
 
-            <h2>Welcome to QuizCraft</h2>
+      <section class="section-block" id="categories">
+        <div class="section-heading">
+          <div><div class="eyebrow">FIND YOUR NEXT CHALLENGE</div><h2>Explore <span>categories</span></h2><p>From tech to trivia — there's always something to discover.</p></div>
+          <div class="catalog-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search quizzes..." aria-label="Search quizzes"></label></div>
+        </div>
+        <div class="filter-row" id="filterRow">
+          <button class="filter-chip selected" data-filter="All">All quizzes <span>6</span></button>
+          <button class="filter-chip" data-filter="Technology">Technology</button>
+          <button class="filter-chip" data-filter="Science">Science</button>
+          <button class="filter-chip" data-filter="General Knowledge">General knowledge</button>
+          <button class="filter-chip" data-filter="Entertainment">Entertainment</button>
+          <button class="filter-chip" data-filter="Sports">Sports</button>
+          <button class="filter-chip" data-filter="History">History</button>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>No quizzes match your search. Try another keyword.</p>
+      </section>
 
-            <p>
-                Test your knowledge and improve your skills
-                through interactive quizzes.
-            </p>
-
-            <button onclick="startQuiz()">Start Quiz</button>
-
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section id="about">
-
-            <h2>About QuizCraft</h2>
-
-            <p>
-                QuizCraft is an online quiz platform where
-                students can test their knowledge in
-                different subjects.
-            </p>
-
-        </section>
-
-        <!-- QUIZ SECTION -->
-        <section id="quiz" hidden>
-
-            <h2>Online Quiz</h2>
-
-            <p>
-                Time Remaining:
-                <span id="timer">60</span> seconds
-            </p>
-
-            <p>
-                Question
-                <span id="questionNumber">1</span> of 5
-            </p>
-
-            <h3 id="question"></h3>
-
-            <div id="options"></div>
-
-            <button onclick="nextQuestion()">
-                Next Question
-            </button>
-
-        </section>
-
-        <!-- RESULT SECTION -->
-        <section id="result" hidden>
-
-            <h2>Quiz Completed!</h2>
-
-            <p>
-                Your Score:
-                <span id="score"></span>
-            </p>
-
-            <button onclick="restartQuiz()">
-                Try Again
-            </button>
-
-        </section>
-
+      <section class="daily-banner" id="how-it-works">
+        <div class="daily-icon">💡</div><div class="daily-copy"><span class="eyebrow">A LITTLE CHALLENGE A DAY</span><h2>Small quizzes. <span>Big brain energy.</span></h2><p>Choose a quiz, answer at your own pace and build your knowledge one round at a time.</p></div>
+        <button class="button button-light" id="browseButton">Let's play <span>→</span></button>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 QuizCraft. All Rights Reserved.</p>
-    </footer>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">Q</span><span>Quiz<span class="brand-accent">Craft</span></span></a><p>Made for curious minds. © 2026 QuizCraft.</p><a href="#explore">Back to top ↑</a></footer>
+  </div>
 
-    <script>
+  <!-- Quiz dialog -->
+  <div class="modal-backdrop" id="quizModal" hidden>
+    <section class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <div class="quiz-modal-header">
+        <div><span class="modal-category" id="modalCategory">CATEGORY</span><h2 id="quizTitle">Quiz title</h2></div>
+        <button class="icon-button" id="closeQuiz" aria-label="Close quiz">✕</button>
+      </div>
+      <div class="quiz-meta"><span id="questionCounter">Question 1 of 5</span><span class="timer">◷ <strong id="timer">30</strong>s</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="questionArea">
+        <h3 class="question-text" id="questionText"></h3>
+        <div class="answer-list" id="answerList"></div>
+      </div>
+      <div class="quiz-footer"><span class="points-note">⭐ Correct answer = 10 points</span><button class="button button-primary" id="nextButton" disabled>Next question →</button></div>
+    </section>
+  </div>
 
-        const questions = [
+  <!-- Result dialog -->
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="result-confetti">🎉</div>
+      <span class="eyebrow">ROUND COMPLETE</span>
+      <h2 id="resultTitle">Nice work!</h2>
+      <p id="resultMessage">You finished the quiz.</p>
+      <div class="result-score"><strong id="finalScore">0/50</strong><span>POINTS EARNED</span></div>
+      <div class="result-breakdown"><div><strong id="correctCount">0</strong><span>Correct</span></div><div><strong id="wrongCount">0</strong><span>Incorrect</span></div><div><strong id="accuracy">0%</strong><span>Accuracy</span></div></div>
+      <div class="result-actions"><button class="button button-primary" id="playAgainButton">Play again ↻</button><button class="button button-ghost dark-ghost" id="backToQuizzesButton">Explore more quizzes</button></div>
+    </section>
+  </div>
 
-            {
-                question: "What does HTML stand for?",
-                options: [
-                    "Hyper Text Markup Language",
-                    "High Text Machine Language",
-                    "Hyper Tool Multi Language",
-                    "Home Text Markup Language"
-                ],
-                answer: 0
-            },
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const quizCatalog = [
+      {
+        id: "web-wizard", title: "Web Wizard", category: "Technology", icon: "💻", color: "lavender",
+        description: "HTML, CSS and JavaScript fundamentals.", level: "Beginner", duration: "3 min",
+        questions: [
+          { q: "Which HTML element is used for the largest heading?", options: ["<heading>", "<h6>", "<h1>", "<head>"], answer: 2, explain: "The h1 element represents the highest-level heading." },
+          { q: "Which CSS property changes text colour?", options: ["font-style", "color", "background", "text-size"], answer: 1, explain: "The color property sets the foreground colour of text." },
+          { q: "Which keyword declares a block-scoped variable in JavaScript?", options: ["var only", "let", "define", "dim"], answer: 1, explain: "let declares a block-scoped variable." },
+          { q: "What does CSS stand for?", options: ["Creative Style Sheets", "Computer Styled Sections", "Cascading Style Sheets", "Colorful Style Syntax"], answer: 2, explain: "CSS means Cascading Style Sheets." },
+          { q: "Which HTML attribute provides alternative text for an image?", options: ["title", "src", "alt", "href"], answer: 2, explain: "The alt attribute provides alternative text for an image." }
+        ]
+      },
+      {
+        id: "science-lab", title: "Science Lab", category: "Science", icon: "🔬", color: "mint",
+        description: "Explore space, nature, physics and chemistry.", level: "Beginner", duration: "3 min",
+        questions: [
+          { q: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Mercury"], answer: 1, explain: "Iron-rich dust gives Mars its reddish appearance." },
+          { q: "What is the chemical symbol for water?", options: ["CO₂", "O₂", "H₂O", "NaCl"], answer: 2, explain: "A water molecule contains two hydrogen atoms and one oxygen atom." },
+          { q: "What force keeps planets in orbit around the Sun?", options: ["Friction", "Magnetism", "Gravity", "Sound"], answer: 2, explain: "Gravity keeps planets in their orbits." },
+          { q: "Which part of a plant mainly absorbs water?", options: ["Flower", "Roots", "Leaves", "Fruit"], answer: 1, explain: "Roots absorb water and minerals from the soil." },
+          { q: "What is the centre of an atom called?", options: ["Electron", "Shell", "Nucleus", "Proton"], answer: 2, explain: "The nucleus contains protons and neutrons." }
+        ]
+      },
+      {
+        id: "brainy-mix", title: "Brainy Mix", category: "General Knowledge", icon: "🧩", color: "peach",
+        description: "A little bit of everything for curious minds.", level: "Mixed", duration: "3 min",
+        questions: [
+          { q: "What is the capital city of Japan?", options: ["Seoul", "Beijing", "Tokyo", "Bangkok"], answer: 2, explain: "Tokyo is the capital of Japan." },
+          { q: "How many sides does a hexagon have?", options: ["Five", "Six", "Seven", "Eight"], answer: 1, explain: "A hexagon has six sides." },
+          { q: "Which is the largest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: 3, explain: "The Pacific Ocean is the largest." },
+          { q: "What is the currency of the United Kingdom?", options: ["Euro", "Pound sterling", "Dollar", "Yen"], answer: 1, explain: "The UK uses the pound sterling." },
+          { q: "Which instrument has black and white keys?", options: ["Violin", "Flute", "Piano", "Drum"], answer: 2, explain: "A piano has a keyboard of black and white keys." }
+        ]
+      },
+      {
+        id: "screen-time", title: "Screen & Pop", category: "Entertainment", icon: "🎬", color: "pink",
+        description: "Movies, music, animation and pop culture.", level: "Easy", duration: "3 min",
+        questions: [
+          { q: "Which instrument is commonly associated with a DJ?", options: ["Turntables", "Harp", "Cello", "Oboe"], answer: 0, explain: "Turntables are commonly used by DJs to mix music." },
+          { q: "Which animated film features the song 'Let It Go'?", options: ["Moana", "Frozen", "Tangled", "Coco"], answer: 1, explain: "Let It Go is from Disney's Frozen." },
+          { q: "How many strings does a standard guitar usually have?", options: ["Four", "Five", "Six", "Eight"], answer: 2, explain: "A standard guitar usually has six strings." },
+          { q: "What is the name for a book about someone's life written by another person?", options: ["Autobiography", "Biography", "Fable", "Atlas"], answer: 1, explain: "A biography is written by someone other than the subject." },
+          { q: "Which device is used to capture photographs?", options: ["Projector", "Camera", "Router", "Speaker"], answer: 1, explain: "A camera captures photographs." }
+        ]
+      },
+      {
+        id: "sports-arena", title: "Sports Arena", category: "Sports", icon: "🏅", color: "blue",
+        description: "Rules, records and sporting moments.", level: "Easy", duration: "3 min",
+        questions: [
+          { q: "How many players from one team are on court in basketball?", options: ["4", "5", "6", "7"], answer: 1, explain: "Each basketball team has five players on court." },
+          { q: "In which sport is a shuttlecock used?", options: ["Tennis", "Squash", "Badminton", "Table tennis"], answer: 2, explain: "Badminton is played with a shuttlecock." },
+          { q: "How many rings are on the Olympic symbol?", options: ["Four", "Five", "Six", "Seven"], answer: 1, explain: "The Olympic symbol has five interlocking rings." },
+          { q: "Which sport uses the terms 'love' and 'deuce'?", options: ["Cricket", "Football", "Tennis", "Hockey"], answer: 2, explain: "Love and deuce are terms used in tennis scoring." },
+          { q: "What colour card means a player is sent off in football?", options: ["Yellow", "Blue", "Green", "Red"], answer: 3, explain: "A red card means the player is sent off." }
+        ]
+      },
+      {
+        id: "time-traveler", title: "Time Traveler", category: "History", icon: "🏛️", color: "gold",
+        description: "Discover people, places and events from the past.", level: "Mixed", duration: "3 min",
+        questions: [
+          { q: "The ancient pyramids of Giza are in which country?", options: ["Greece", "Egypt", "Mexico", "India"], answer: 1, explain: "The Giza pyramid complex is in Egypt." },
+          { q: "Who was the first person to walk on the Moon?", options: ["Yuri Gagarin", "Buzz Aldrin", "Neil Armstrong", "John Glenn"], answer: 2, explain: "Neil Armstrong became the first person to walk on the Moon in 1969." },
+          { q: "Which ancient civilisation developed near the River Nile?", options: ["Egyptian", "Roman", "Maya", "Viking"], answer: 0, explain: "Ancient Egyptian civilisation developed along the Nile." },
+          { q: "The printing press is famously associated with whom?", options: ["Isaac Newton", "Johannes Gutenberg", "Galileo Galilei", "Leonardo da Vinci"], answer: 1, explain: "Johannes Gutenberg is associated with the movable-type printing press in Europe." },
+          { q: "Which city was once the capital of the Roman Empire?", options: ["Athens", "Rome", "Paris", "Cairo"], answer: 1, explain: "Rome was the centre of the Roman Empire." }
+        ]
+      }
+    ];
 
-            {
-                question: "Which language is used for styling web pages?",
-                options: ["HTML", "CSS", "Python", "C"],
-                answer: 1
-            },
+    const $ = (id) => document.getElementById(id);
+    let activeFilter = "All";
+    let currentQuiz = null;
+    let questionIndex = 0;
+    let correctAnswers = 0;
+    let selectedOption = null;
+    let secondsLeft = 30;
+    let timerId = null;
+    let lastQuizId = null;
+    let totalPoints = Number(localStorage.getItem("qcPoints") || 0);
+    let quizzesPlayed = Number(localStorage.getItem("qcPlayed") || 0);
+    let bestScore = Number(localStorage.getItem("qcBest") || 0);
 
-            {
-                question: "Which language is used to add interactivity to websites?",
-                options: ["Java", "C++", "JavaScript", "SQL"],
-                answer: 2
-            },
+    function updateStats() {
+      $("totalPoints").textContent = totalPoints.toLocaleString();
+      $("quizzesPlayed").textContent = quizzesPlayed;
+      $("bestScore").textContent = quizzesPlayed ? `${bestScore}/50` : "—";
+    }
 
-            {
-                question: "Which tag is used to create a hyperlink?",
-                options: ["<link>", "<a>", "<href>", "<url>"],
-                answer: 1
-            },
+    function renderQuizzes() {
+      const search = $("searchInput").value.trim().toLowerCase();
+      const filtered = quizCatalog.filter(quiz => {
+        const matchesCategory = activeFilter === "All" || quiz.category === activeFilter;
+        const matchesSearch = `${quiz.title} ${quiz.category} ${quiz.description}`.toLowerCase().includes(search);
+        return matchesCategory && matchesSearch;
+      });
+      $("quizGrid").innerHTML = filtered.map(quiz => `
+        <article class="quiz-card">
+          <div class="card-art ${quiz.color}">
+            <span class="card-icon">${quiz.icon}</span>
+            <span class="card-level">${quiz.level}</span>
+            <span class="art-decoration">✦</span>
+          </div>
+          <div class="card-content">
+            <div class="card-category">${quiz.category}</div>
+            <h3>${quiz.title}</h3>
+            <p>${quiz.description}</p>
+            <div class="card-bottom"><span>☷ 5 questions</span><span>◷ ${quiz.duration}</span></div>
+            <button class="card-play" data-quiz="${quiz.id}">Start quiz <span>→</span></button>
+          </div>
+        </article>`).join("");
+      $("emptyState").hidden = filtered.length !== 0;
+    }
 
-            {
-                question: "Which company developed JavaScript?",
-                options: ["Microsoft", "Google", "Netscape", "Apple"],
-                answer: 2
-            }
+    function openQuiz(id) {
+      currentQuiz = quizCatalog.find(q => q.id === id);
+      if (!currentQuiz) return;
+      lastQuizId = id;
+      questionIndex = 0;
+      correctAnswers = 0;
+      $("quizTitle").textContent = currentQuiz.title;
+      $("modalCategory").textContent = `${currentQuiz.icon} ${currentQuiz.category}`;
+      $("quizModal").hidden = false;
+      document.body.classList.add("modal-open");
+      showQuestion();
+    }
 
-        ];
-
-        let currentQuestion = 0;
-        let score = 0;
-        let selectedAnswer = null;
-        let timeLeft = 60;
-        let timer;
-
-        // START QUIZ
-        function startQuiz() {
-
-            clearInterval(timer);
-
-            document.getElementById("home").hidden = true;
-            document.getElementById("about").hidden = true;
-            document.getElementById("quiz").hidden = false;
-            document.getElementById("result").hidden = true;
-
-            currentQuestion = 0;
-            score = 0;
-            timeLeft = 60;
-
-            showQuestion();
-            startTimer();
+    function showQuestion() {
+      clearInterval(timerId);
+      selectedOption = null;
+      secondsLeft = 30;
+      const question = currentQuiz.questions[questionIndex];
+      $("questionCounter").textContent = `Question ${questionIndex + 1} of ${currentQuiz.questions.length}`;
+      $("timer").textContent = secondsLeft;
+      $("progressFill").style.width = `${(questionIndex / currentQuiz.questions.length) * 100}%`;
+      $("questionText").textContent = question.q;
+      $("answerList").innerHTML = question.options.map((option, index) =>
+        `<button class="answer-option" data-option="${index}"><span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option.replaceAll("<","&lt;").replaceAll(">","&gt;")}</span><span class="option-check">✓</span></button>`
+      ).join("");
+      $("nextButton").disabled = true;
+      $("nextButton").textContent = questionIndex === currentQuiz.questions.length - 1 ? "See my results →" : "Next question →";
+      timerId = setInterval(() => {
+        secondsLeft--;
+        $("timer").textContent = secondsLeft;
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          lockAnswer(null);
         }
+      }, 1000);
+    }
 
-        // TIMER
-        function startTimer() {
+    function lockAnswer(index) {
+      if (selectedOption !== null || $("nextButton").disabled === false) return;
+      clearInterval(timerId);
+      selectedOption = index === null ? -1 : index;
+      const question = currentQuiz.questions[questionIndex];
+      const buttons = [...$("answerList").querySelectorAll(".answer-option")];
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === question.answer) button.classList.add("correct");
+        else if (i === index) button.classList.add("incorrect");
+      });
+      if (index === question.answer) correctAnswers++;
+      $("nextButton").disabled = false;
+      $("nextButton").textContent = questionIndex === currentQuiz.questions.length - 1 ? "See my results →" : "Next question →";
+    }
 
-            document.getElementById("timer").textContent = timeLeft;
+    function nextQuestion() {
+      if ($("nextButton").disabled) return;
+      if (questionIndex < currentQuiz.questions.length - 1) {
+        questionIndex++;
+        showQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
 
-            timer = setInterval(function () {
+    function finishQuiz() {
+      clearInterval(timerId);
+      const score = correctAnswers * 10;
+      totalPoints += score;
+      quizzesPlayed++;
+      bestScore = Math.max(bestScore, score);
+      localStorage.setItem("qcPoints", totalPoints);
+      localStorage.setItem("qcPlayed", quizzesPlayed);
+      localStorage.setItem("qcBest", bestScore);
+      updateStats();
+      $("quizModal").hidden = true;
+      $("resultModal").hidden = false;
+      $("finalScore").textContent = `${score}/50`;
+      $("correctCount").textContent = correctAnswers;
+      $("wrongCount").textContent = 5 - correctAnswers;
+      $("accuracy").textContent = `${Math.round(correctAnswers / 5 * 100)}%`;
+      $("resultTitle").textContent = correctAnswers === 5 ? "Perfect score!" : correctAnswers >= 3 ? "Great work!" : "Keep growing!";
+      $("resultMessage").textContent = correctAnswers === 5 ? "Flawless! You absolutely nailed this round." : "Every round is a chance to learn something new. Ready for another?";
+      document.body.classList.add("modal-open");
+    }
 
-                timeLeft--;
+    function closeQuiz() {
+      clearInterval(timerId);
+      $("quizModal").hidden = true;
+      document.body.classList.remove("modal-open");
+    }
 
-                document.getElementById("timer").textContent = timeLeft;
+    $("quizGrid").addEventListener("click", event => {
+      const button = event.target.closest("[data-quiz]");
+      if (button) openQuiz(button.dataset.quiz);
+    });
+    $("answerList").addEventListener("click", event => {
+      const button = event.target.closest("[data-option]");
+      if (button && !button.disabled) lockAnswer(Number(button.dataset.option));
+    });
+    $("nextButton").addEventListener("click", nextQuestion);
+    $("closeQuiz").addEventListener("click", closeQuiz);
+    $("searchInput").addEventListener("input", renderQuizzes);
+    $("filterRow").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("selected", chip === button));
+      renderQuizzes();
+    });
+    $("dailyChallengeButton").addEventListener("click", () => {
+      const pick = quizCatalog[new Date().getDate() % quizCatalog.length];
+      openQuiz(pick.id);
+    });
+    $("browseButton").addEventListener("click", () => $("categories").scrollIntoView({behavior:"smooth"}));
+    $("backToQuizzesButton").addEventListener("click", () => {
+      $("resultModal").hidden = true;
+      document.body.classList.remove("modal-open");
+      $("categories").scrollIntoView({behavior:"smooth"});
+    });
+    $("playAgainButton").addEventListener("click", () => {
+      $("resultModal").hidden = true;
+      openQuiz(lastQuizId);
+    });
+    $("profileButton").addEventListener("click", () => {
+      $("toast").textContent = "Your progress is saved on this device.";
+      $("toast").classList.add("show");
+      setTimeout(() => $("toast").classList.remove("show"), 2600);
+    });
+    $("resultModal").addEventListener("click", event => {
+      if (event.target === $("resultModal")) {
+        $("resultModal").hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+    });
 
-                if (timeLeft <= 0) {
-                    showResult();
-                }
-
-            }, 1000);
-        }
-
-        // DISPLAY QUESTION
-        function showQuestion() {
-
-            selectedAnswer = null;
-
-            document.getElementById("questionNumber").textContent =
-                currentQuestion + 1;
-
-            document.getElementById("question").textContent =
-                questions[currentQuestion].question;
-
-            const optionsDiv = document.getElementById("options");
-
-            optionsDiv.innerHTML = "";
-
-            questions[currentQuestion].options.forEach(function (option, index) {
-
-                const button = document.createElement("button");
-
-                button.textContent = option;
-                button.type = "button";
-                button.setAttribute("aria-pressed", "false");
-
-                button.onclick = function () {
-
-                    selectedAnswer = index;
-
-                    const allButtons = optionsDiv.querySelectorAll("button");
-
-                    allButtons.forEach(function (btn) {
-                        btn.classList.remove("selected");
-                        btn.setAttribute("aria-pressed", "false");
-                    });
-
-                    button.classList.add("selected");
-                    button.setAttribute("aria-pressed", "true");
-                };
-
-                optionsDiv.appendChild(button);
-
-            });
-        }
-
-        // NEXT QUESTION
-        function nextQuestion() {
-
-            if (selectedAnswer === null) {
-
-                alert("Please select an answer!");
-
-                return;
-            }
-
-            if (selectedAnswer === questions[currentQuestion].answer) {
-
-                score++;
-
-            }
-
-            currentQuestion++;
-
-            if (currentQuestion < questions.length) {
-
-                showQuestion();
-
-            } else {
-
-                showResult();
-
-            }
-        }
-
-        // DISPLAY RESULT
-        function showResult() {
-
-            clearInterval(timer);
-
-            document.getElementById("quiz").hidden = true;
-            document.getElementById("result").hidden = false;
-
-            document.getElementById("score").textContent =
-                score + " / " + questions.length;
-        }
-
-        // RESTART QUIZ
-        function restartQuiz() {
-
-            clearInterval(timer);
-
-            document.getElementById("result").hidden = true;
-            document.getElementById("home").hidden = false;
-            document.getElementById("about").hidden = false;
-
-        }
-
-    </script>
-
+    updateStats();
+    renderQuizzes();
+  </script>
 </body>
-
 </html>
